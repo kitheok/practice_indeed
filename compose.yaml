@@ -30,6 +30,20 @@ services:
       postgres:
         condition: service_healthy
 
+  vaultwarden:
+    image: vaultwarden/server:1.37.5
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://${APP_DB_USER:-vaultwarden}:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD}@postgres:5432/${POSTGRES_DB:-vaultwarden}"
+      DOMAIN: "${VAULTWARDEN_DOMAIN:-https://localhost:8443}"
+      SIGNUPS_ALLOWED: "${VAULTWARDEN_SIGNUPS_ALLOWED:-true}"
+    volumes:
+      - vaultwarden_data:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres_data:
   pgadmin_data:
+  vaultwarden_data:
