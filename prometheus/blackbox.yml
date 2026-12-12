@@ -1,0 +1,17 @@
+modules:
+  http_app:
+    prober: http
+    timeout: 5s
+    http:
+      preferred_ip_protocol: ip4
+      follow_redirects: false
+  https_nginx:
+    prober: http
+    timeout: 5s
+    http:
+      preferred_ip_protocol: ip4
+      follow_redirects: false
+      fail_if_not_ssl: true
+      tls_config:
+        ca_file: /etc/blackbox/ca.crt
+        server_name: localhost
